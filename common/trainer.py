@@ -90,6 +90,8 @@ def train(model, cfg, train_ds, val_ds, tokenizer, args, tokenizer_path):
     prompt_ids = torch.tensor([tokenizer.encode(args.sample_prompt)], device=device)
 
     steps_per_epoch = len(train_loader)
+    if steps_per_epoch == 0:
+        raise ValueError(f"only {len(train_ds)} training windows, fewer than one batch of {cfg.batch_size}")
     print(f"device={device} amp={amp_dtype} | {len(train_ds)} train windows, {len(val_ds)} val windows, "
           f"{steps_per_epoch} steps/epoch, {cfg.max_steps} steps total")
 
